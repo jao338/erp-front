@@ -49,6 +49,11 @@ const linksList = computed<MenuItem[]>(() => [
     link: '/suppliers',
   },
   {
+    title: t('client', 2),
+    icon: 'person',
+    link: '/clients',
+  },
+  {
     title: t('purchase', 2) + '/' + t('sale', 2),
     icon: 'shopping_cart',
     subLinks: [

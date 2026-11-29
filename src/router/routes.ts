@@ -109,6 +109,49 @@ const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: 'clients',
+        meta: {
+          requiresAuth: true,
+          breadCrumbLink: true,
+          breadCrumbIcon: 'person',
+          breadCrumbLabel: 'client',
+        },
+        redirect: { name: 'client' },
+        component: () => import('pages/Client/ClientLayout.vue'),
+        children: [
+          {
+            path: '',
+            name: 'client',
+            meta: {
+              breadCrumbLink: true,
+              breadCrumbIcon: 'person',
+              breadCrumbLabel: 'client',
+            },
+            component: () => import('pages/Client/ClientPage.vue')
+          },
+          {
+            path: 'add',
+            name: 'client-add',
+            meta: {
+              breadCrumbLink: false,
+              breadCrumbIcon: 'add',
+              breadCrumbLabel: 'add',
+            },
+            component: () => import('pages/Client/ClientForm.vue')
+          },
+          {
+            path: 'edit/:uuid_client',
+            name: 'client-edit',
+            meta: {
+              breadCrumbLink: false,
+              breadCrumbIcon: 'edit',
+              breadCrumbLabel: 'edit',
+            },
+            component: () => import('pages/Client/ClientForm.vue')
+          },
+        ]
+      },
+      {
         path: 'shoppings',
         meta: {
           requiresAuth: true,

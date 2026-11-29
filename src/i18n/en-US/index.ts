@@ -118,6 +118,8 @@ export default {
   saleCaption: 'On this page you can create and cancel sales, updating your inventory.',
   supplier: 'Supplier | Suppliers',
   supplierCaption: 'On this page you can view the list of suppliers, create new ones, and manage existing ones, including editing information and deleting records.',
+  client: 'Client | Clients',
+  clientCaption: 'On this page you can view the list of clients, create new ones, and manage existing ones, including editing information and deleting records.',
   unitPrice: 'Unit Price',
   deletedSuccessfully: 'Deleted Successfully',
   profit: 'Profit',

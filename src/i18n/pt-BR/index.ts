@@ -134,6 +134,8 @@ export default {
   enterEmailCode: 'Digite o código de 5 dígitos enviado para seu e-mail.',
   supplier: 'Fornecedor | Fornecedores',
   supplierCaption: 'Nesta página você pode ver a lista de fornecedores, criar novos e gerenciar os existentes, incluindo a edição de informações e a exclusão de registros.',
+  client: 'Cliente | Clientes',
+  clientCaption: 'Nesta página você pode ver a lista de clientes, criar novos e gerenciar os existentes, incluindo a edição de informações e a exclusão de registros.',
   type: 'Tipo',
   phone: 'Telefone',
   individual: 'Pessoa física',

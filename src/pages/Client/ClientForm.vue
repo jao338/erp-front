@@ -119,7 +119,7 @@ import type { Client } from './Util/ClientInterface';
 
 import { useI18n } from 'vue-i18n';
 import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 
 import { clientStore } from 'stores/client';
 import { useMeta } from 'quasar';
@@ -136,6 +136,7 @@ const loadingData = ref<boolean>(false);
 const loadingSubmit = ref<boolean>(false);
 
 const router = useRouter();
+const route = useRoute();
 
 const errors = ref<RequestErrors>({});
 const form = ref<Client>({
@@ -200,8 +201,16 @@ defineOptions({
 });
 
 onMounted(async () => {
-  if(useClientStore.uuid_client){
-    await showForm();
+  if(route.name === 'client-add'){
+    useClientStore.resetUuidClient();
+    return;
   }
+
+  if(useClientStore.uuid_client === route.params.uuid_client){
+    await showForm();
+    return;
+  }
+
+  await router.push({ name: 'client' });
 })
 </script>

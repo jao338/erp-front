@@ -44,7 +44,7 @@
         </q-card-section>
         <q-card-actions class="col-12 justify-end q-mt-lg q-pa-none">
           <ButtonGeneric
-            :loading="loadingSubmit"
+            :loading="loadingData"
             data-cy="btn-filtrar"
             :label="$t('filter')"
             type="submit"
@@ -125,7 +125,6 @@ const { index, destroy } = useClientService('clients');
 
 const useClientStore = clientStore();
 
-const loadingSubmit = ref<boolean>(false);
 const loadingData = ref<boolean>(false);
 const formRef = ref<HTMLFormElement | null>(null);
 const errors = ref<RequestErrors>({});

@@ -1,3 +1,7 @@
+---
+applyTo: "src/**/*.{vue,ts,js}"
+---
+
 # Code Review — Frontend Vue 3 + Quasar
 
 ## 1. Objetivo

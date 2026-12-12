@@ -27,7 +27,7 @@
     </div>
     <q-card
       v-else
-      class="page-heading q-card--bordered rounded-borders shadow-2 q-mb-lg"
+      class="page-heading q-card--bordered q-border-radius shadow-2 q-mb-lg"
       bordered
     >
       <q-card-section class="row justify-between items-center q-col-gutter-md">

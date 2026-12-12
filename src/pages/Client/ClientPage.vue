@@ -2,7 +2,10 @@
   <CardGeneric
     :label="$t('client')"
     class="client-data-card"
-    :class="{ 'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards }"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
   >
       <q-form
         ref="formRef"

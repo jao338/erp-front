@@ -5,11 +5,14 @@ import { Lang } from 'src/util/Enums';
 
 import { i18n } from 'boot/i18n';
 
+export type LayoutMode = 'default' | 'horizontal-cards';
+
 export const systemStore = defineStore(
   'system',
   () => {
     const darkMode       = ref<boolean>(false);
     const menuOpen       = ref<boolean>(false);
+    const layoutMode     = ref<LayoutMode>('default');
     const language       = ref<Lang>(Lang.Portuguese);
     const $q             = useQuasar();
     const temporaryEmail = ref<string>('');
@@ -21,6 +24,10 @@ export const systemStore = defineStore(
 
     function toggleMenu(): void {
       menuOpen.value = !menuOpen.value;
+    }
+
+    function setLayoutMode(mode: LayoutMode): void {
+      layoutMode.value = mode;
     }
 
     function setLanguage(lang: Lang): void {
@@ -39,10 +46,12 @@ export const systemStore = defineStore(
     return {
       darkMode,
       menuOpen,
+      layoutMode,
       language,
       temporaryEmail,
       toggleDarkMode,
       toggleMenu,
+      setLayoutMode,
       setDarkMode,
       setTemporaryEmail,
       setLanguage
@@ -50,7 +59,7 @@ export const systemStore = defineStore(
   },
   {
     persist: {
-      pick: ['darkMode', 'language'],
+      pick: ['darkMode', 'language', 'layoutMode'],
     },
   }
 );

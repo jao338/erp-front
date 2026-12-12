@@ -3,6 +3,7 @@ import type gsap from 'gsap';
 import type { PersonType } from "src/util/Enums";
 
 export type SizeType            =      'text' | 'button';
+export type ClientViewMode      =      'table' | 'grid';
 export type MoneyStyleType      =      'decimal' | 'percent' | 'unit' | 'currency';
 export type AnimationMode       =      'from' | 'to' | 'fromTo';
 export type CarouselFormatType  =      'flat'       |
@@ -58,10 +59,38 @@ export interface ButtonGeneric {
   label?: string
 }
 
+export interface ButtonToggleOption {
+  label?: string;
+  icon?: string;
+  value: string | number | boolean;
+  slot?: string;
+  attrs?: Record<string, unknown>;
+}
+
+export interface ButtonToggle {
+  modelValue: string | number | boolean;
+  options: ButtonToggleOption[];
+}
+
 export interface CardGeneric {
   label?: string;
   icon?: string;
 }
+
+export interface ClientViewOption {
+  label: string;
+  value: ClientViewMode;
+  icon: string;
+}
+
+export interface ViewModeOption<T extends string = string> {
+  label: string;
+  value: T;
+  icon: string;
+  description: string;
+}
+
+export type TableRow = Record<string, unknown>;
 
 export interface Title {
   title?: string;

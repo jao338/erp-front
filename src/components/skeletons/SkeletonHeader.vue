@@ -1,13 +1,23 @@
 <template>
-  <q-header reveal class="q-pa-sm">
-    <q-toolbar>
-      <q-btn
-        flat
-        round
-        icon="menu"
-        data-cy="btn-toggleMenu"
-        @click="useSystemStore.toggleMenu"
-      />
+  <q-header reveal>
+    <q-toolbar class="q-pa-sm">
+      <div class="header-leading row items-center">
+        <q-btn
+          v-if="useSystemStore.layoutMode === 'default'"
+          flat
+          round
+          icon="menu"
+          data-cy="btn-toggleMenu"
+          @click="useSystemStore.toggleMenu"
+        />
+        <q-img
+          v-if="useSystemStore.layoutMode !== 'default'"
+          src="~src/assets/images/git.png"
+          alt="GitHub"
+          class="project-logo"
+          fit="contain"
+        />
+      </div>
 
       <q-toolbar-title class="row justify-center items-center q-gutter-sm">
         <router-link
@@ -21,11 +31,15 @@
 
       <UserToolbar />
     </q-toolbar>
+
+    <SkeletonMenu v-if="useSystemStore.layoutMode === 'horizontal-cards'" />
   </q-header>
+
 </template>
 
 <script setup lang="ts">
 import UserToolbar from 'components/utils/UserToolbar.vue';
+import SkeletonMenu from 'components/skeletons/SkeletonMenu.vue';
 import { systemStore } from 'stores/system';
 import { useI18n } from 'vue-i18n';
 
@@ -36,5 +50,28 @@ defineOptions({
 });
 
 const useSystemStore = systemStore();
-
 </script>
+
+<style scoped>
+.q-toolbar {
+  position: relative;
+}
+
+.header-leading {
+  position: relative;
+  z-index: 1;
+}
+
+.project-logo {
+  height: 38px;
+  width: 38px;
+}
+
+.q-toolbar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+</style>

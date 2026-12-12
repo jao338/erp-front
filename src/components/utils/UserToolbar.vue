@@ -16,6 +16,26 @@
       <div class="row no-wrap q-pa-md items-start gt-sm">
         <div class="column menu-column">
           <div class="text-subtitle1 q-mb-sm">
+            <q-btn
+              flat
+              round
+              icon="tune"
+              :aria-label="t('layoutMode')"
+              @click="layoutDialog = true"
+            >
+              <q-tooltip>{{ t('layoutMode') }}</q-tooltip>
+            </q-btn>
+          </div>
+        </div>
+
+        <q-separator
+          vertical
+          class="q-mx-lg"
+          style="height: 60px; align-self:center;"
+        />
+
+        <div class="column menu-column">
+          <div class="text-subtitle1 q-mb-sm">
             <InputSelect
               class="desktop-select"
               v-model="currentLang"
@@ -28,7 +48,7 @@
         <q-separator
           vertical
           class="q-mx-lg"
-          style="height: 42px; align-self:center;"
+          style="height: 60px; align-self:center;"
         />
 
         <div class="column menu-column">
@@ -46,7 +66,7 @@
         <q-separator
           vertical
           class="q-mx-lg"
-          style="height: 42px; align-self:center;"
+          style="height: 60px; align-self:center;"
         />
 
         <div class="column menu-column">
@@ -63,15 +83,61 @@
       </div>
     </q-menu>
   </q-btn>
+
+  <q-dialog v-model="layoutDialog">
+    <q-card class="layout-dialog">
+      <q-card-section class="row items-center justify-between">
+        <div>
+          <div class="text-h6 text-weight-bold">{{ t('layoutMode') }}</div>
+          <div class="text-caption text-grey-7">{{ t('layoutModeDescription') }}</div>
+        </div>
+        <q-btn v-close-popup flat round dense icon="close" />
+      </q-card-section>
+
+      <q-card-section class="q-pt-none">
+        <q-list bordered separator class="rounded-borders">
+          <q-item
+            v-for="mode in layoutModes"
+            :key="mode.value"
+            v-ripple
+            clickable
+            :active="useSystemStore.layoutMode === mode.value"
+            active-class="bg-primary text-white"
+            @click="selectLayoutMode(mode.value)"
+          >
+            <q-item-section avatar>
+              <q-icon :name="mode.icon" />
+            </q-item-section>
+            <q-item-section>
+              <q-item-label>{{ mode.label }}</q-item-label>
+              <q-item-label caption :class="useSystemStore.layoutMode === mode.value ? 'text-white' : ''">
+                {{ mode.description }}
+              </q-item-label>
+            </q-item-section>
+            <q-item-section side>
+              <q-icon
+                v-if="useSystemStore.layoutMode === mode.value"
+                name="check_circle"
+              />
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </q-card-section>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script setup lang="ts">
-import { systemStore } from 'stores/system';
+import { systemStore, type LayoutMode } from 'stores/system';
 import { authStore } from 'stores/auth';
 import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
 
-import { type OptionsSelect, type RequestErrors } from 'src/util/Interface';
+import type {
+  OptionsSelect,
+  RequestErrors,
+  ViewModeOption,
+} from 'src/util/Interface';
 import { ref, watch } from 'vue';
 
 import InputSelect from 'components/inputs/InputSelect.vue';
@@ -100,6 +166,26 @@ const languages = ref<OptionsSelect[]>([
 
 const currentLang = ref<Lang>(locale.value as Lang);
 const router      = useRouter();
+const layoutDialog = ref<boolean>(false);
+const layoutModes: ViewModeOption<LayoutMode>[] = [
+  {
+    value: 'default',
+    icon: 'view_sidebar',
+    label: t('layoutModeDefault'),
+    description: t('layoutModeDefaultDescription'),
+  },
+  {
+    value: 'horizontal-cards',
+    icon: 'view_quilt',
+    label: t('layoutModeHorizontal'),
+    description: t('layoutModeHorizontalDescription'),
+  },
+];
+
+function selectLayoutMode(mode: LayoutMode): void {
+  useSystemStore.setLayoutMode(mode);
+  layoutDialog.value = false;
+}
 
 async function logout(): Promise<void> {
   toggleLoading(loadingLogin);
@@ -131,5 +217,9 @@ defineOptions({
 
 .menu-column .text-subtitle1 {
   word-break: break-word;
+}
+
+.layout-dialog {
+  width: min(460px, calc(100vw - 32px));
 }
 </style>

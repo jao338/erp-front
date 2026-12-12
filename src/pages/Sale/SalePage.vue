@@ -1,5 +1,12 @@
 <template>
-  <CardGeneric :label="$t('sale', 2)">
+  <CardGeneric
+    :label="$t('sale', 2)"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
+  >
       <q-form
         ref="formRef"
         @submit.prevent="searchData()"
@@ -74,6 +81,7 @@
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { saleStore } from 'stores/sales';
+import { systemStore } from 'stores/system';
 
 import CardGeneric from 'components/cards/CardGeneric.vue';
 import ButtonGeneric from 'components/buttons/ButtonGeneric.vue';
@@ -90,6 +98,7 @@ import useFormat from 'src/composables/useFormat';
 import type { QTableColumn } from 'quasar';
 import type { Sale, SaleFilter } from './Util/SaleInterface';
 import type { Pagination, RadioOptions, RequestErrors } from 'src/util/Interface';
+import { LayoutMode } from 'src/util/Enums';
 
 const { t } = useI18n();
 
@@ -103,6 +112,7 @@ const { confirmDelete } = useDialog();
 const { index, destroy } = useSaleService('sale');
 
 const useSaleStore = saleStore();
+const useSystemStore = systemStore();
 
 const loadingSubmit = ref<boolean>(false);
 const loadingData = ref<boolean>(false);

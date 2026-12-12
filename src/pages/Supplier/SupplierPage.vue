@@ -1,5 +1,12 @@
 <template>
-  <CardGeneric :label="$t('supplier')">
+  <CardGeneric
+    :label="$t('supplier')"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
+  >
       <q-form
         ref="formRef"
         @submit.prevent="searchData()"
@@ -96,6 +103,7 @@ import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { supplierStore } from 'stores/supplier';
+import { systemStore } from 'stores/system';
 
 import CardGeneric from 'components/cards/CardGeneric.vue';
 import ButtonGeneric from 'components/buttons/ButtonGeneric.vue';
@@ -110,6 +118,7 @@ import useFormat from 'src/composables/useFormat';
 import { type QTableColumn } from 'quasar';
 import type { Supplier, SupplierFilter } from './Util/SupplierInterface';
 import { type Pagination, type RequestErrors } from 'src/util/Interface';
+import { LayoutMode } from 'src/util/Enums';
 
 const { t } = useI18n();
 
@@ -124,6 +133,7 @@ const { confirmDelete } = useDialog();
 const { index, destroy } = useSupplierService('suppliers');
 
 const useSupplierStore = supplierStore();
+const useSystemStore = systemStore();
 
 const loadingSubmit = ref<boolean>(false);
 const loadingData = ref<boolean>(false);

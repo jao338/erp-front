@@ -128,7 +128,7 @@
 </template>
 
 <script setup lang="ts">
-import { systemStore, type LayoutMode } from 'stores/system';
+import { systemStore } from 'stores/system';
 import { authStore } from 'stores/auth';
 import { storeToRefs } from 'pinia';
 import { useRouter } from 'vue-router';
@@ -145,7 +145,7 @@ import InputSelect from 'components/inputs/InputSelect.vue';
 import AuthService from 'pages/Auth/Util/AuthService';
 import useHelpers from 'src/composables/useHelpers';
 import { useI18n } from 'vue-i18n';
-import { Lang } from 'src/util/Enums';
+import { Lang, LayoutMode } from 'src/util/Enums';
 
 const useSystemStore = systemStore();
 const useAuthStore = authStore();
@@ -169,13 +169,13 @@ const router      = useRouter();
 const layoutDialog = ref<boolean>(false);
 const layoutModes: ViewModeOption<LayoutMode>[] = [
   {
-    value: 'default',
+    value: LayoutMode.Default,
     icon: 'view_sidebar',
     label: t('layoutModeDefault'),
     description: t('layoutModeDefaultDescription'),
   },
   {
-    value: 'horizontal-cards',
+    value: LayoutMode.HorizontalCards,
     icon: 'view_quilt',
     label: t('layoutModeHorizontal'),
     description: t('layoutModeHorizontalDescription'),

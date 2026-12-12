@@ -1,18 +1,16 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 import { useQuasar } from 'quasar';
-import { Lang } from 'src/util/Enums';
+import { Lang, LayoutMode } from 'src/util/Enums';
 
 import { i18n } from 'boot/i18n';
-
-export type LayoutMode = 'default' | 'horizontal-cards';
 
 export const systemStore = defineStore(
   'system',
   () => {
     const darkMode       = ref<boolean>(false);
     const menuOpen       = ref<boolean>(false);
-    const layoutMode     = ref<LayoutMode>('default');
+    const layoutMode     = ref<LayoutMode>(LayoutMode.Default);
     const language       = ref<Lang>(Lang.Portuguese);
     const $q             = useQuasar();
     const temporaryEmail = ref<string>('');

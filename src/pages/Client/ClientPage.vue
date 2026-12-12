@@ -1,5 +1,9 @@
 <template>
-  <CardGeneric :label="$t('client')">
+  <CardGeneric
+    :label="$t('client')"
+    class="client-data-card"
+    :class="{ 'client-data-card--horizontal': useSystemStore.layoutMode === 'horizontal-cards' }"
+  >
       <q-form
         ref="formRef"
         @submit.prevent="searchData()"
@@ -43,6 +47,13 @@
 
         </q-card-section>
         <q-card-actions class="col-12 justify-end q-mt-lg q-pa-none">
+          <ButtonToggle
+            v-model="clientViewMode"
+            toggle-color="primary"
+            unelevated
+            :options="clientViewOptions"
+            class="client-view-toggle q-mr-sm"
+          />
           <ButtonGeneric
             :loading="loadingData"
             data-cy="btn-filtrar"
@@ -61,8 +72,30 @@
         :rows="rows"
         :columns="columns"
         :loading="loadingData"
+        :view-mode="clientViewMode"
         @request="searchData"
       >
+        <template #grid-actions="{ row, rowIndex }">
+              <ButtonGeneric
+                :data-cy="`btn-grid-edit-${rowIndex}`"
+                @click="edit(row.uuid)"
+                color="primary"
+                icon="edit"
+                flat
+                dense
+                round
+              />
+              <ButtonGeneric
+                :data-cy="`btn-grid-remove-${rowIndex}`"
+                @click="remove(row.uuid)"
+                color="negative"
+                icon="delete"
+                flat
+                dense
+                round
+              />
+        </template>
+
         <template v-slot:body-cell-actions="scope">
           <q-td :props="scope" class="q-gutter-sm">
             <ButtonGeneric
@@ -93,12 +126,15 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { clientStore } from 'stores/client';
+import { systemStore } from 'stores/system';
 
 import CardGeneric from 'components/cards/CardGeneric.vue';
 import ButtonGeneric from 'components/buttons/ButtonGeneric.vue';
+import ButtonToggle from 'components/buttons/ButtonToggle.vue';
 import DefaultTable from 'components/tables/DefaultTable.vue';
 import InputText from 'components/inputs/InputText.vue';
 
@@ -109,7 +145,11 @@ import useFormat from 'src/composables/useFormat';
 
 import { type QTableColumn } from 'quasar';
 import type { Client, ClientFilter } from './Util/ClientInterface';
-import { type Pagination, type RequestErrors } from 'src/util/Interface';
+import type {
+  ClientViewOption,
+  Pagination,
+  RequestErrors,
+} from 'src/util/Interface';
 
 const { t } = useI18n();
 
@@ -124,6 +164,8 @@ const { confirmDelete } = useDialog();
 const { index, destroy } = useClientService('clients');
 
 const useClientStore = clientStore();
+const useSystemStore = systemStore();
+const { viewMode: clientViewMode } = storeToRefs(useClientStore);
 
 const loadingData = ref<boolean>(false);
 const formRef = ref<HTMLFormElement | null>(null);
@@ -137,6 +179,11 @@ const form = ref<ClientFilter>({
   cpf: '',
   telefone: '',
 });
+
+const clientViewOptions: ClientViewOption[] = [
+  { label: '', value: 'table', icon: 'table_rows' },
+  { label: '', value: 'grid', icon: 'grid_view' },
+];
 
 const router = useRouter();
 
@@ -281,3 +328,22 @@ onMounted(async () => {
 });
 
 </script>
+
+<style scoped>
+.client-data-card--horizontal {
+  border: 1px solid rgb(25 118 210 / 20%);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+}
+
+.client-data-card--horizontal :deep(.q-card__section.bg-primary) {
+  background: transparent !important;
+  border-bottom: 1px solid rgb(25 118 210 / 20%);
+  color: inherit !important;
+}
+
+.client-view-toggle {
+  border: 1px solid rgb(25 118 210 / 25%);
+  border-radius: 6px;
+}
+</style>

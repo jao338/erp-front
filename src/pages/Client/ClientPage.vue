@@ -2,7 +2,7 @@
   <CardGeneric
     :label="$t('client')"
     class="client-data-card"
-    :class="{ 'client-data-card--horizontal': useSystemStore.layoutMode === 'horizontal-cards' }"
+    :class="{ 'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards }"
   >
       <q-form
         ref="formRef"
@@ -145,6 +145,7 @@ import useFormat from 'src/composables/useFormat';
 
 import { type QTableColumn } from 'quasar';
 import type { Client, ClientFilter } from './Util/ClientInterface';
+import { LayoutMode } from 'src/util/Enums';
 import type {
   ClientViewOption,
   Pagination,

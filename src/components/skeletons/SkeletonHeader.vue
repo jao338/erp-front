@@ -3,7 +3,7 @@
     <q-toolbar class="q-pa-sm">
       <div class="header-leading row items-center">
         <q-btn
-          v-if="useSystemStore.layoutMode === 'default'"
+          v-if="useSystemStore.layoutMode === LayoutMode.Default"
           flat
           round
           icon="menu"
@@ -11,7 +11,7 @@
           @click="useSystemStore.toggleMenu"
         />
         <q-img
-          v-if="useSystemStore.layoutMode !== 'default'"
+          v-if="useSystemStore.layoutMode !== LayoutMode.Default"
           src="~src/assets/images/git.png"
           alt="GitHub"
           class="project-logo"
@@ -32,7 +32,7 @@
       <UserToolbar />
     </q-toolbar>
 
-    <SkeletonMenu v-if="useSystemStore.layoutMode === 'horizontal-cards'" />
+    <SkeletonMenu v-if="useSystemStore.layoutMode === LayoutMode.HorizontalCards" />
   </q-header>
 
 </template>
@@ -41,6 +41,7 @@
 import UserToolbar from 'components/utils/UserToolbar.vue';
 import SkeletonMenu from 'components/skeletons/SkeletonMenu.vue';
 import { systemStore } from 'stores/system';
+import { LayoutMode } from 'src/util/Enums';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();

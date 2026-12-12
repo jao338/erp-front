@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-lg">
-    <div v-if="useSystemStore.layoutMode === 'default'" class="row justify-between items-center">
+    <div v-if="useSystemStore.layoutMode === LayoutMode.Default" class="row justify-between items-center">
       <TitleH4
         data-cy="page-title"
         :title="$t('client')"
@@ -70,6 +70,7 @@ import { useI18n } from 'vue-i18n';
 import { useMeta, useQuasar } from 'quasar';
 import { useRouter } from 'vue-router';
 import { systemStore } from 'stores/system';
+import { LayoutMode } from 'src/util/Enums';
 
 const { formatSizes } = useFormat();
 const { t } = useI18n()

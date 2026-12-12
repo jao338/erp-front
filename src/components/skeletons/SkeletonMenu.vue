@@ -1,6 +1,6 @@
 <template>
   <q-drawer
-    v-if="store.layoutMode === 'default'"
+    v-if="store.layoutMode === LayoutMode.Default"
     v-model="menuOpen"
     show-if-above
     :class="$q.dark.isActive ? 'bg-grey-10' : 'bg-black text-white'"
@@ -77,6 +77,7 @@ import { computed, ref } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useRoute } from 'vue-router';
 import { systemStore } from 'stores/system';
+import { LayoutMode } from 'src/util/Enums';
 import { type MenuItem } from 'src/util/Interface';
 import { useI18n } from 'vue-i18n';
 

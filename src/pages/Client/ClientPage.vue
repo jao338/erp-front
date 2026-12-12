@@ -52,7 +52,7 @@
             toggle-color="primary"
             unelevated
             :options="clientViewOptions"
-            class="client-view-toggle q-mr-sm"
+            class="client-view-toggle q-card--bordered rounded-borders q-mr-sm"
           />
           <ButtonGeneric
             :loading="loadingData"
@@ -329,22 +329,3 @@ onMounted(async () => {
 });
 
 </script>
-
-<style scoped>
-.client-data-card--horizontal {
-  border: 1px solid rgb(25 118 210 / 20%);
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
-}
-
-.client-data-card--horizontal :deep(.q-card__section.bg-primary) {
-  background: transparent !important;
-  border-bottom: 1px solid rgb(25 118 210 / 20%);
-  color: inherit !important;
-}
-
-.client-view-toggle {
-  border: 1px solid rgb(25 118 210 / 25%);
-  border-radius: 6px;
-}
-</style>

@@ -27,7 +27,7 @@
     </div>
     <q-card
       v-else
-      class="page-heading page-heading--cards q-mb-lg"
+      class="page-heading q-card--bordered rounded-borders shadow-2 q-mb-lg"
       bordered
     >
       <q-card-section class="row justify-between items-center q-col-gutter-md">
@@ -93,15 +93,3 @@ defineOptions({
 });
 
 </script>
-
-<style scoped>
-.page-heading {
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.page-heading--cards {
-  border-color: rgb(25 118 210 / 20%);
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
-}
-</style>

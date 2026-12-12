@@ -22,8 +22,7 @@
       <q-toolbar-title class="row justify-center items-center q-gutter-sm">
         <router-link
           :to="{ name: 'home' }"
-          class="text-overline text-bold text-white"
-          style="font-size: 20px; text-decoration: none"
+          class="header-company-link text-overline text-bold text-white"
         >
           {{ t('companyName') }}
         </router-link>
@@ -52,27 +51,3 @@ defineOptions({
 
 const useSystemStore = systemStore();
 </script>
-
-<style scoped>
-.q-toolbar {
-  position: relative;
-}
-
-.header-leading {
-  position: relative;
-  z-index: 1;
-}
-
-.project-logo {
-  height: 38px;
-  width: 38px;
-}
-
-.q-toolbar-title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-}
-
-</style>

@@ -30,8 +30,7 @@
 
         <q-separator
           vertical
-          class="q-mx-lg"
-          style="height: 60px; align-self:center;"
+          class="q-mx-lg user-toolbar-separator self-center"
         />
 
         <div class="column menu-column">
@@ -47,8 +46,7 @@
 
         <q-separator
           vertical
-          class="q-mx-lg"
-          style="height: 60px; align-self:center;"
+          class="q-mx-lg user-toolbar-separator self-center"
         />
 
         <div class="column menu-column">
@@ -56,7 +54,7 @@
             {{ t('configuration', 2) }}
           </div>
           <q-toggle
-            style="width: max-content"
+            class="user-toolbar-dark-toggle"
             :model-value="darkMode"
             :label="t('darkMode')"
             @click="useSystemStore.toggleDarkMode"
@@ -65,8 +63,7 @@
 
         <q-separator
           vertical
-          class="q-mx-lg"
-          style="height: 60px; align-self:center;"
+          class="q-mx-lg user-toolbar-separator self-center"
         />
 
         <div class="column menu-column">
@@ -208,18 +205,3 @@ defineOptions({
   name: 'UserToolbar',
 });
 </script>
-
-<style scoped>
-
-.menu-column {
-  min-width: 0;
-}
-
-.menu-column .text-subtitle1 {
-  word-break: break-word;
-}
-
-.layout-dialog {
-  width: min(460px, calc(100vw - 32px));
-}
-</style>

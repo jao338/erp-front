@@ -2,6 +2,11 @@
   <CardGeneric
     :label="useProductStore.uuid_product ? $t('edit') : $t('add')"
     :icon="useProductStore.uuid_product ? 'edit' : 'add'"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
   >
     <div v-if="loadingData" class="row q-col-gutter-md q-pa-md">
       <template v-for="(element, index) in skeleton" :key="index">
@@ -90,7 +95,9 @@ import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { productStore } from 'stores/product';
+import { systemStore } from 'stores/system';
 import { useMeta } from 'quasar';
+import { LayoutMode } from 'src/util/Enums';
 
 const { validateRequiredField } = useValidations();
 const { toggleLoading } = useHelpers();
@@ -98,6 +105,7 @@ const { create, update, show } = useProductService('products');
 const { t } = useI18n();
 
 const useProductStore = productStore();
+const useSystemStore = systemStore();
 
 const loadingData = ref<boolean>(false);
 const loadingSubmit = ref<boolean>(false);

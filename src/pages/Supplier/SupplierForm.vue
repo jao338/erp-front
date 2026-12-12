@@ -2,6 +2,11 @@
   <CardGeneric
     :label="useSupplierStore.uuid_supplier ? $t('edit') : $t('add')"
     :icon="useSupplierStore.uuid_supplier ? 'edit' : 'add'"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
   >
     <div v-if="loadingData" class="row q-col-gutter-md q-pa-md">
       <template v-for="(element, index) in skeleton" :key="index">
@@ -112,7 +117,7 @@ import useValidations from 'src/composables/useValidations';
 import useHelpers from 'src/composables/useHelpers';
 import useSupplierService from './Util/SupplierService';
 
-import { Mask, PersonType } from 'src/util/Enums';
+import { LayoutMode, Mask, PersonType } from 'src/util/Enums';
 
 import type { OptionsSelect, RequestErrors, SkeletonItem } from 'src/util/Interface';
 import type { Supplier } from './Util/SupplierInterface';
@@ -122,6 +127,7 @@ import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { supplierStore } from 'stores/supplier';
+import { systemStore } from 'stores/system';
 import { useMeta } from 'quasar';
 
 const { validateRequiredField }             = useValidations();
@@ -131,6 +137,7 @@ const { create, update, show }              = useSupplierService('suppliers');
 const { t } = useI18n();
 
 const useSupplierStore = supplierStore();
+const useSystemStore = systemStore();
 
 const loadingData = ref<boolean>(false);
 const loadingSubmit = ref<boolean>(false);

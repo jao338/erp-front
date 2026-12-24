@@ -7,7 +7,7 @@
     :mini="miniState"
     @mouseover="miniState = false"
     @mouseout="miniState = true"
-    :breakpoint="300"
+    :breakpoint="500"
   >
     <q-scroll-area class="drawer-menu fit relative-position" dark>
       <q-item-label

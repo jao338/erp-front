@@ -81,6 +81,7 @@ export interface TableViewOption {
   label: string;
   value: TableViewMode;
   icon: string;
+  attrs?: Record<string, unknown>;
 }
 
 export interface ViewModeOption<T extends string = string> {

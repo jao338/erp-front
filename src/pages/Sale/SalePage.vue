@@ -172,8 +172,18 @@ const form = ref<SaleFilter>({
 });
 
 const saleViewOptions: TableViewOption[] = [
-  { label: '', value: 'table', icon: 'table_rows' },
-  { label: '', value: 'grid', icon: 'grid_view' },
+  {
+    label: '',
+    value: 'table',
+    icon: 'table_rows',
+    attrs: { 'aria-label': t('tableView') },
+  },
+  {
+    label: '',
+    value: 'grid',
+    icon: 'grid_view',
+    attrs: { 'aria-label': t('gridView') },
+  },
 ];
 
 const router = useRouter();

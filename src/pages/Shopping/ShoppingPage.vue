@@ -1,5 +1,12 @@
 <template>
-  <CardGeneric :label="$t('purchase', 2)">
+  <CardGeneric
+    :label="$t('purchase', 2)"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
+  >
       <q-form
         ref="formRef"
         @submit.prevent="searchData()"
@@ -25,6 +32,13 @@
           />
         </q-card-section>
         <q-card-actions class="col-12 justify-end q-mt-lg q-pa-none">
+          <ButtonToggle
+            v-model="shoppingViewMode"
+            toggle-color="primary"
+            unelevated
+            :options="shoppingViewOptions"
+            class="client-view-toggle q-card--bordered rounded-borders q-mr-sm"
+          />
           <ButtonGeneric
             :loading="loadingSubmit"
             data-cy="btn-filtrar"
@@ -43,10 +57,41 @@
         :rows="rows"
         :columns="columns"
         :loading="loadingData"
+        :view-mode="shoppingViewMode"
         @request="searchData"
       >
+        <template #grid-actions="{ row, rowIndex }">
+          <ButtonGeneric
+            :data-cy="`btn-grid-edit-${rowIndex}`"
+            @click="edit(String(row.uuid))"
+            color="primary"
+            icon="edit"
+            flat
+            dense
+            round
+          />
+          <ButtonGeneric
+            :data-cy="`btn-grid-remove-${rowIndex}`"
+            @click="remove(String(row.uuid))"
+            color="negative"
+            icon="delete"
+            flat
+            dense
+            round
+          />
+        </template>
         <template v-slot:body-cell-actions="scope">
           <q-td :props="scope" class="q-gutter-sm">
+            <ButtonGeneric
+              :data-cy="`btn-edit-${scope.rowIndex}`"
+              @click="edit(scope.row.uuid)"
+              color="primary"
+              icon="edit"
+              class="button-rounded"
+              flat
+              dense
+              no-caps
+            />
             <ButtonGeneric
               :data-cy="`btn-remove-${scope.rowIndex}`"
               @click="remove(scope.row.uuid)"
@@ -65,11 +110,15 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import { shoppingStore } from 'stores/shopping';
+import { systemStore } from 'stores/system';
 
 import CardGeneric from 'components/cards/CardGeneric.vue';
 import ButtonGeneric from 'components/buttons/ButtonGeneric.vue';
+import ButtonToggle from 'components/buttons/ButtonToggle.vue';
 import DefaultTable from 'components/tables/DefaultTable.vue';
 import InputMoney from '../../components/inputs/InputMoney.vue';
 import InputDate from '../../components/inputs/InputDate.vue';
@@ -81,7 +130,8 @@ import useFormat from 'src/composables/useFormat';
 
 import type { QTableColumn } from 'quasar';
 import type { Shopping, ShoppingFilter } from './Util/ShoppingInterface';
-import type { Pagination, RequestErrors } from 'src/util/Interface';
+import type { Pagination, RequestErrors, TableViewOption } from 'src/util/Interface';
+import { LayoutMode } from 'src/util/Enums';
 
 const { t } = useI18n();
 
@@ -95,6 +145,8 @@ const { confirmDelete } = useDialog();
 const { index, destroy } = useShoppingService('shopping');
 
 const useShoppingStore = shoppingStore();
+const useSystemStore = systemStore();
+const { viewMode: shoppingViewMode } = storeToRefs(useShoppingStore);
 
 const loadingSubmit = ref<boolean>(false);
 const loadingData = ref<boolean>(false);
@@ -107,6 +159,23 @@ const form = ref<ShoppingFilter>({
   criado_em: '',
   atualizado_em: '',
 });
+
+const shoppingViewOptions: TableViewOption[] = [
+  {
+    label: '',
+    value: 'table',
+    icon: 'table_rows',
+    attrs: { 'aria-label': t('tableView') },
+  },
+  {
+    label: '',
+    value: 'grid',
+    icon: 'grid_view',
+    attrs: { 'aria-label': t('gridView') },
+  },
+];
+
+const router = useRouter();
 
 const columns: QTableColumn[] = [
   {
@@ -159,6 +228,14 @@ async function searchData(props: { pagination?: Pagination } = {}): Promise<void
     props.pagination?.descending ?? false,
   );
   await fetchData();
+}
+
+async function edit(uuid_shopping: string): Promise<void> {
+  useShoppingStore.setUuidShopping(uuid_shopping);
+  await router.push({
+    name: 'shopping-edit',
+    params: { uuid_shopping: useShoppingStore.uuid_shopping },
+  });
 }
 
 async function fetchData(): Promise<void> {

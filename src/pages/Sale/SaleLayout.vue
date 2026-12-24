@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-lg">
-    <div class="row justify-between items-center">
+    <div v-if="useSystemStore.layoutMode === LayoutMode.Default" class="row justify-between items-center">
       <TitleH4 :title="$t('sale')" :caption="$t('saleCaption')" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12"/>
       <div class="row col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
         <div class="full-width flex-end">
@@ -21,6 +21,29 @@
       </div>
 
     </div>
+      <q-card
+          v-else
+          class="page-heading q-card--bordered q-border-radius shadow-2 q-mb-lg"
+          bordered
+        >
+          <q-card-section class="row justify-between items-center q-col-gutter-md">
+            <TitleH4 :title="$t('sale')" :caption="$t('saleCaption')" class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12"/>
+            <div class="row justify-end items-center col-xl-6 col-lg-6 col-md-6 col-sm-12 col-xs-12">
+              <Breadcrumb v-if="!isMobile"/>
+              <ButtonGeneric
+                v-if="isIndex"
+                class="text-capitalize q-ml-sm"
+                color="primary"
+                icon="add"
+                :label="$t('add')"
+                :aria-label="$t('add')"
+                :to="{ name: 'sale-add' }"
+                data-cy="btn-add"
+                :size="formatSizes('button')"
+              />
+            </div>
+          </q-card-section>
+        </q-card>
     <div class="q-my-lg">
       <router-view />
     </div>
@@ -37,12 +60,15 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useMeta, useQuasar } from 'quasar';
 import { useRouter } from 'vue-router';
+import { systemStore } from 'stores/system';
+import { LayoutMode } from 'src/util/Enums';
 
 const { formatSizes } = useFormat();
 const { t } = useI18n()
 
 const $q = useQuasar();
 const router = useRouter();
+const useSystemStore = systemStore();
 
 const isIndex = computed(() => router.currentRoute.value.name === 'sale')
 const isMobile = computed<boolean>(() => $q.platform.is.mobile)

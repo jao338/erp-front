@@ -2,6 +2,11 @@
   <CardGeneric
     :label="useShoppingStore.uuid_shopping ? $t('edit') : $t('add')"
     :icon="useShoppingStore.uuid_shopping ? 'edit' : 'add'"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
   >
     <div v-if="loadingData" class="row q-col-gutter-md ">
       <template v-for="(element, index) in skeleton" :key="index">
@@ -137,6 +142,8 @@ import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { shoppingStore } from 'stores/shopping';
+import { systemStore } from 'stores/system';
+import { LayoutMode } from 'src/util/Enums';
 
 const { validateRequiredField } = useValidations();
 const { lookupSuppliers } = useLookups();
@@ -146,6 +153,7 @@ const { create, show } = useShoppingService('shopping');
 const { t } = useI18n();
 
 const useShoppingStore = shoppingStore();
+const useSystemStore = systemStore();
 
 const loadingData = ref<boolean>(false);
 const loadingSubmit = ref<boolean>(false);

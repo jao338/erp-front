@@ -39,6 +39,11 @@ export enum Lang {
   English = 'en-US',
 }
 
+export enum LayoutMode {
+  Default = 'default',
+  HorizontalCards = 'horizontal-cards',
+}
+
 export enum PersonType {
   Individual = 1,
   Company    = 2,

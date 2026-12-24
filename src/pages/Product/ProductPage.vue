@@ -1,5 +1,12 @@
 <template>
-  <CardGeneric :label="$t('product')">
+  <CardGeneric
+    :label="$t('product')"
+    class="client-data-card"
+    :class="{
+      'client-data-card--horizontal': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+      'shadow-2': useSystemStore.layoutMode === LayoutMode.HorizontalCards,
+    }"
+  >
       <q-form
         ref="formRef"
         @submit.prevent="searchData()"
@@ -31,6 +38,13 @@
           />
         </q-card-section>
         <q-card-actions class="col-12 justify-end q-mt-lg q-pa-none">
+          <ButtonToggle
+            v-model="productViewMode"
+            toggle-color="primary"
+            unelevated
+            :options="productViewOptions"
+            class="client-view-toggle q-card--bordered rounded-borders q-mr-sm"
+          />
           <ButtonGeneric
             :loading="loadingSubmit"
             data-cy="btn-filtrar"
@@ -49,8 +63,29 @@
         :rows="rows"
         :columns="columns"
         :loading="loadingData"
+        :view-mode="productViewMode"
         @request="searchData"
       >
+        <template #grid-actions="{ row, rowIndex }">
+          <ButtonGeneric
+            :data-cy="`btn-grid-edit-${rowIndex}`"
+            @click="edit(String(row.uuid))"
+            color="primary"
+            icon="edit"
+            flat
+            dense
+            round
+          />
+          <ButtonGeneric
+            :data-cy="`btn-grid-remove-${rowIndex}`"
+            @click="remove(String(row.uuid))"
+            color="negative"
+            icon="delete"
+            flat
+            dense
+            round
+          />
+        </template>
         <template v-slot:body-cell-actions="scope">
           <q-td :props="scope" class="q-gutter-sm">
             <ButtonGeneric
@@ -81,12 +116,15 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { productStore } from 'stores/product';
+import { systemStore } from 'stores/system';
 
 import CardGeneric from 'components/cards/CardGeneric.vue';
 import ButtonGeneric from 'components/buttons/ButtonGeneric.vue';
+import ButtonToggle from 'components/buttons/ButtonToggle.vue';
 import DefaultTable from 'components/tables/DefaultTable.vue';
 import InputText from 'components/inputs/InputText.vue';
 import InputDate from '../../components/inputs/InputDate.vue';
@@ -98,7 +136,8 @@ import useFormat from 'src/composables/useFormat';
 
 import { type QTableColumn } from 'quasar';
 import type { Product, ProductFilter } from './Util/ProductInterface';
-import { type Pagination, type RequestErrors } from 'src/util/Interface';
+import { type Pagination, type RequestErrors, type TableViewOption } from 'src/util/Interface';
+import { LayoutMode } from 'src/util/Enums';
 
 const { t } = useI18n();
 
@@ -112,6 +151,8 @@ const { confirmDelete } = useDialog();
 const { index, destroy } = useProductService('products');
 
 const useProductStore = productStore();
+const useSystemStore = systemStore();
+const { viewMode: productViewMode } = storeToRefs(useProductStore);
 
 const loadingSubmit = ref<boolean>(false);
 const loadingData = ref<boolean>(false);
@@ -126,6 +167,21 @@ const form = ref<ProductFilter>({
   criado_em: '',
   atualizado_em: '',
 });
+
+const productViewOptions: TableViewOption[] = [
+  {
+    label: '',
+    value: 'table',
+    icon: 'table_rows',
+    attrs: { 'aria-label': t('tableView') },
+  },
+  {
+    label: '',
+    value: 'grid',
+    icon: 'grid_view',
+    attrs: { 'aria-label': t('gridView') },
+  },
+];
 
 const router = useRouter();
 

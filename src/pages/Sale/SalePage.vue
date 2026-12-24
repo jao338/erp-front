@@ -38,6 +38,13 @@
 
         </q-card-section>
         <q-card-actions class="col-12 justify-end q-mt-lg q-pa-none">
+          <ButtonToggle
+            v-model="saleViewMode"
+            toggle-color="primary"
+            unelevated
+            :options="saleViewOptions"
+            class="client-view-toggle q-card--bordered rounded-borders q-mr-sm"
+          />
           <ButtonGeneric
             :loading="loadingSubmit"
             data-cy="btn-filtrar"
@@ -56,10 +63,42 @@
         :rows="rows"
         :columns="columns"
         :loading="loadingData"
+        :view-mode="saleViewMode"
         @request="searchData"
       >
+        <template #grid-actions="{ row, rowIndex }">
+          <ButtonGeneric
+            :data-cy="`btn-grid-edit-${rowIndex}`"
+            @click="edit(String(row.uuid))"
+            color="primary"
+            icon="edit"
+            flat
+            dense
+            round
+          />
+          <ButtonGeneric
+            v-if="row.ativo"
+            :data-cy="`btn-grid-remove-${rowIndex}`"
+            @click="remove(String(row.uuid))"
+            color="negative"
+            icon="delete"
+            flat
+            dense
+            round
+          />
+        </template>
         <template v-slot:body-cell-actions="scope">
           <q-td :props="scope" class="q-gutter-sm">
+            <ButtonGeneric
+              :data-cy="`btn-edit-${scope.rowIndex}`"
+              @click="edit(scope.row.uuid)"
+              color="primary"
+              icon="edit"
+              class="button-rounded"
+              flat
+              dense
+              no-caps
+            />
             <ButtonGeneric
               v-if="scope.row.ativo"
               :data-cy="`btn-remove-${scope.rowIndex}`"
@@ -79,12 +118,15 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import { storeToRefs } from 'pinia';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import { saleStore } from 'stores/sales';
 import { systemStore } from 'stores/system';
 
 import CardGeneric from 'components/cards/CardGeneric.vue';
 import ButtonGeneric from 'components/buttons/ButtonGeneric.vue';
+import ButtonToggle from 'components/buttons/ButtonToggle.vue';
 import DefaultTable from 'components/tables/DefaultTable.vue';
 import InputMoney from '../../components/inputs/InputMoney.vue';
 import InputDate from '../../components/inputs/InputDate.vue';
@@ -97,7 +139,7 @@ import useFormat from 'src/composables/useFormat';
 
 import type { QTableColumn } from 'quasar';
 import type { Sale, SaleFilter } from './Util/SaleInterface';
-import type { Pagination, RadioOptions, RequestErrors } from 'src/util/Interface';
+import type { Pagination, RadioOptions, RequestErrors, TableViewOption } from 'src/util/Interface';
 import { LayoutMode } from 'src/util/Enums';
 
 const { t } = useI18n();
@@ -113,6 +155,7 @@ const { index, destroy } = useSaleService('sale');
 
 const useSaleStore = saleStore();
 const useSystemStore = systemStore();
+const { viewMode: saleViewMode } = storeToRefs(useSaleStore);
 
 const loadingSubmit = ref<boolean>(false);
 const loadingData = ref<boolean>(false);
@@ -127,6 +170,13 @@ const form = ref<SaleFilter>({
   ativo: '1',
   lucro: '',
 });
+
+const saleViewOptions: TableViewOption[] = [
+  { label: '', value: 'table', icon: 'table_rows' },
+  { label: '', value: 'grid', icon: 'grid_view' },
+];
+
+const router = useRouter();
 
 const optionsRadio = ref<RadioOptions[]>([
   { label: t('active'), val: '1', color: 'blue' },
@@ -191,6 +241,14 @@ async function searchData(props: { pagination?: Pagination } = {}): Promise<void
     props.pagination?.descending ?? false,
   );
   await fetchData();
+}
+
+async function edit(uuid_sale: string): Promise<void> {
+  useSaleStore.setUuidSale(uuid_sale);
+  await router.push({
+    name: 'sale-edit',
+    params: { uuid_sale: useSaleStore.uuid_sale },
+  });
 }
 
 async function fetchData(): Promise<void> {

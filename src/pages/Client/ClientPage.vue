@@ -150,9 +150,9 @@ import { type QTableColumn } from 'quasar';
 import type { Client, ClientFilter } from './Util/ClientInterface';
 import { LayoutMode } from 'src/util/Enums';
 import type {
-  ClientViewOption,
   Pagination,
   RequestErrors,
+  TableViewOption,
 } from 'src/util/Interface';
 
 const { t } = useI18n();
@@ -184,7 +184,7 @@ const form = ref<ClientFilter>({
   telefone: '',
 });
 
-const clientViewOptions: ClientViewOption[] = [
+const clientViewOptions: TableViewOption[] = [
   { label: '', value: 'table', icon: 'table_rows' },
   { label: '', value: 'grid', icon: 'grid_view' },
 ];

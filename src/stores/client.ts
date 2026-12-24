@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import type { ClientViewMode } from 'src/util/Interface';
+import type { TableViewMode } from 'src/util/Interface';
 
 export const clientStore = defineStore(
   'clients',
   () => {
     const uuid_client = ref<string>('');
-    const viewMode = ref<ClientViewMode>('table');
+    const viewMode = ref<TableViewMode>('table');
 
     function setUuidClient(element: string): void {
       uuid_client.value = element;
@@ -16,7 +16,7 @@ export const clientStore = defineStore(
       uuid_client.value = '';
     }
 
-    function setViewMode(mode: ClientViewMode): void {
+    function setViewMode(mode: TableViewMode): void {
       viewMode.value = mode;
     }
 

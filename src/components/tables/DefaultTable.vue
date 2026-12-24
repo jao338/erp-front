@@ -94,7 +94,7 @@ import type { PropType } from 'vue';
 import { computed, useSlots } from 'vue';
 import type { QTableColumn } from 'quasar';
 import type {
-  ClientViewMode,
+  TableViewMode,
   TableRow,
 } from 'src/util/Interface';
 
@@ -121,8 +121,8 @@ const props = defineProps({
     default: false
   },
   viewMode: {
-    type: String as PropType<ClientViewMode>,
-    default: 'table' as ClientViewMode
+    type: String as PropType<TableViewMode>,
+    default: 'table' as TableViewMode
   }
 });
 

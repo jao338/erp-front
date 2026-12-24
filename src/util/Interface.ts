@@ -3,7 +3,7 @@ import type gsap from 'gsap';
 import type { PersonType } from "src/util/Enums";
 
 export type SizeType            =      'text' | 'button';
-export type ClientViewMode      =      'table' | 'grid';
+export type TableViewMode       =      'table' | 'grid';
 export type MoneyStyleType      =      'decimal' | 'percent' | 'unit' | 'currency';
 export type AnimationMode       =      'from' | 'to' | 'fromTo';
 export type CarouselFormatType  =      'flat'       |
@@ -77,9 +77,9 @@ export interface CardGeneric {
   icon?: string;
 }
 
-export interface ClientViewOption {
+export interface TableViewOption {
   label: string;
-  value: ClientViewMode;
+  value: TableViewMode;
   icon: string;
 }
 

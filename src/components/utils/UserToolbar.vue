@@ -135,7 +135,7 @@ import type {
   RequestErrors,
   ViewModeOption,
 } from 'src/util/Interface';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import InputSelect from 'components/inputs/InputSelect.vue';
 
@@ -150,7 +150,7 @@ const useAuthStore = authStore();
 const { darkMode } = storeToRefs(useSystemStore);
 const { user } = storeToRefs(useAuthStore);
 const { requestLogout } = AuthService('/logout');
-const { toggleLoading } = useHelpers();
+const { toggleLoading, getRequestErrors } = useHelpers();
 
 const { locale, t } = useI18n();
 
@@ -164,7 +164,7 @@ const languages = ref<OptionsSelect[]>([
 const currentLang = ref<Lang>(locale.value as Lang);
 const router      = useRouter();
 const layoutDialog = ref<boolean>(false);
-const layoutModes: ViewModeOption<LayoutMode>[] = [
+const layoutModes = computed<ViewModeOption<LayoutMode>[]>(() => [
   {
     value: LayoutMode.Default,
     icon: 'view_sidebar',
@@ -177,7 +177,7 @@ const layoutModes: ViewModeOption<LayoutMode>[] = [
     label: t('layoutModeHorizontal'),
     description: t('layoutModeHorizontalDescription'),
   },
-];
+]);
 
 function selectLayoutMode(mode: LayoutMode): void {
   useSystemStore.setLayoutMode(mode);
@@ -190,8 +190,8 @@ async function logout(): Promise<void> {
     await requestLogout(t('logoutSuccess')).finally(() =>
       void router.replace({ name: 'login' }),
     );
-  } catch (error: any) {
-    errors.value = error.response?.data.errors ?? {};
+  } catch (error: unknown) {
+    errors.value = getRequestErrors(error);
   } finally {
     toggleLoading(loadingLogin);
   }

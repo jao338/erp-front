@@ -1,7 +1,7 @@
 export default {
   lorem: 'Lorem',
   loginSuccess: 'Login successfully',
-  companyName: 'Fone Ninja',
+  companyName: 'ERP',
   test: 'Test',
   name: 'Name',
   salePrice: 'Sale Price',

@@ -152,4 +152,5 @@ export default {
   invalidDate: 'Data inválida',
   passwordTooWeak: 'A senha deve ser mais forte',
   recordCannotBeDeleted: 'O registro não pode ser excluído',
+  mainMenu: 'Menu principal',
 };

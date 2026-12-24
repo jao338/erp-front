@@ -152,4 +152,5 @@ export default {
   invalidDate: 'Invalid date',
   passwordTooWeak: 'Password should be stronger',
   recordCannotBeDeleted: 'The record cannot be deleted',
+  mainMenu: 'Main menu',
 };

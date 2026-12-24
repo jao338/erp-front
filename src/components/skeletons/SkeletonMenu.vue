@@ -28,7 +28,7 @@
     </q-scroll-area>
   </q-drawer>
 
-  <nav v-else class="horizontal-menu" aria-label="Menu principal">
+  <nav v-else class="horizontal-menu" :aria-label="$t('mainMenu')">
     <div class="horizontal-menu__scroll">
       <div class="horizontal-menu__content row no-wrap items-center q-px-md q-gutter-sm">
         <template v-for="item in linksList" :key="item.title">

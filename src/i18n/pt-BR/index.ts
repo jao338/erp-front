@@ -20,6 +20,7 @@ export default {
   layoutModeHorizontal: 'Navegação horizontal',
   layoutModeHorizontalDescription: 'Menu abaixo do cabeçalho e páginas em cards',
   darkMode: 'Dark Mode',
+  userMenu: 'Menu do usuário',
   logout: 'Sair',
   search: 'Pesquisar',
   clearFilters: 'Limpar filtros',

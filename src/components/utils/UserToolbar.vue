@@ -4,6 +4,7 @@
     class="bg-white text-primary"
     round
     push
+    :aria-label="t('userMenu')"
     :label="user?.nome.substring(0, 2).toUpperCase() ?? ''"
   >
     <q-menu
@@ -13,7 +14,7 @@
       :offset="[0, 20]"
       class="q-pa-xs"
     >
-      <div class="row no-wrap q-pa-md items-start gt-sm">
+      <div class="row no-wrap q-pa-md items-start gt-xs">
         <div class="column menu-column">
           <div class="text-subtitle1 q-mb-sm">
             <q-btn
@@ -21,6 +22,7 @@
               round
               icon="tune"
               :aria-label="t('layoutMode')"
+              v-close-popup
               @click="layoutDialog = true"
             >
               <q-tooltip>{{ t('layoutMode') }}</q-tooltip>
@@ -57,6 +59,7 @@
             class="user-toolbar-dark-toggle"
             :model-value="darkMode"
             :label="t('darkMode')"
+            v-close-popup
             @click="useSystemStore.toggleDarkMode"
           />
         </div>
@@ -74,10 +77,57 @@
             :label="t('logout')"
             push
             size="sm"
+            v-close-popup
             @click="logout"
           />
         </div>
       </div>
+
+      <q-list class="lt-sm" bordered separator>
+        <q-item v-close-popup clickable @click="layoutDialog = true">
+          <q-item-section avatar>
+            <q-icon name="tune" />
+          </q-item-section>
+          <q-item-section>{{ t('layoutMode') }}</q-item-section>
+        </q-item>
+
+        <q-item>
+          <q-item-section avatar>
+            <q-icon name="language" />
+          </q-item-section>
+          <q-item-section>
+            <InputSelect
+              v-model="currentLang"
+              :options="languages"
+              :label="t('language')"
+            />
+          </q-item-section>
+        </q-item>
+
+        <q-item>
+          <q-item-section avatar>
+            <q-icon name="dark_mode" />
+          </q-item-section>
+          <q-item-section>{{ t('darkMode') }}</q-item-section>
+          <q-item-section side>
+            <q-toggle
+              v-close-popup
+              :model-value="darkMode"
+              :aria-label="t('darkMode')"
+              @click.stop="useSystemStore.toggleDarkMode"
+            />
+          </q-item-section>
+        </q-item>
+
+        <q-item v-close-popup clickable @click="logout">
+          <q-item-section avatar>
+            <q-icon name="logout" color="negative" />
+          </q-item-section>
+          <q-item-section class="text-negative">
+            {{ t('logout') }}
+          </q-item-section>
+        </q-item>
+      </q-list>
     </q-menu>
   </q-btn>
 
